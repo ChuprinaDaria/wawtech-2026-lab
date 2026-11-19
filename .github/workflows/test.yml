@@ -47,3 +47,18 @@ jobs:
       - run: uv sync --locked --extra train
       - run: uv run python -c "import ultralytics, torch, cv2; print(ultralytics.__version__, torch.__version__, cv2.__version__)"
       - run: uv run python p4-detector/train.py --help
+
+  # Project 2: the C++ tracker is built in a container and must print the same coordinates as the Python one.
+  cpp-tracker:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/all-os/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: System libraries that OpenCV expects
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libegl1 libgles2 libglib2.0-0
+      - uses: astral-sh/setup-uv@v10.3.3
+      - run: uv sync --locked
+      - run: docker build -t lab-track p2-classic/cpp
+      - run: docker run --rm -v "$PWD/data:/data:ro" lab-track /data/ball.mp4 > cpp.txt
+      - run: uv run python p2-classic/track.py --out track.png > python.txt
+      - run: uv run python p2-classic/same.py python.txt cpp.txt
