@@ -29,3 +29,21 @@ jobs:
       - uses: astral-sh/setup-uv@v10.3.3
       - run: uv sync --locked
       - run: uv run pytest -q
+
+  # Project 4 trains with two more libraries. This only checks that they install and import on every system.
+  training-libraries:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/all-os/')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: System libraries that OpenCV expects
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libegl1 libgles2 libglib2.0-0
+      - uses: astral-sh/setup-uv@v10.3.3
+      - run: uv sync --locked --extra train
+      - run: uv run python -c "import ultralytics, torch, cv2; print(ultralytics.__version__, torch.__version__, cv2.__version__)"
+      - run: uv run python p4-detector/train.py --help

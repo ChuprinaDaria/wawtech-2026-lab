@@ -9,6 +9,7 @@ shows a result at once and gives you three things to change yourself.
 1. Install `uv`, the tool that installs Python and every library for you:
    https://docs.astral.sh/uv/getting-started/installation/
 2. Get this repository: `git clone` it, or press **Code** and then **Download ZIP** on GitHub.
+   It is about 110 MB: the photos are inside.
 3. In the folder of the repository run:
 
 ```bash
@@ -28,15 +29,32 @@ no longer built for them.
 | `demo/` | the three live demos from the workshop: raised hands, hand gestures, a detector | ready |
 | `p1-board/` | a board in the browser | not yet |
 | `p2-classic/` | classic vision, twice: Python and C++ | not yet |
-| `p3-pixels/` | how many pixels: the calculator and the map of the frame | not yet |
-| `p4-detector/` | your own detector | not yet |
-| `p5-fit/` | make it fit: ONNX, quantisation, timing | not yet |
+| `p3-pixels/` | how many pixels: the calculator, the map of the frame, a check on real thermal frames | ready |
+| `p4-detector/` | your own detector: tiles, training, reading the mistakes | ready |
+| `p5-fit/` | make it fit: 8-bit quantisation, megabytes and milliseconds before and after | ready |
 | `p6-loop/` | close the loop: telemetry over video | not yet |
+
+Every folder has its own README with the same five parts: run it, what you should see, three things to
+change, done when, what to read. Whatever the scripts write goes to `runs/`, which git ignores.
+
+## Data and models
+
+`data/` holds two small slices of public datasets: 78 drone photos of cows with 2330 boxes, and 280 thermal
+frames from a drone with cars, people and bicycles. `models/` holds ready weights, among them a cow detector
+trained by project 4, so projects 4 and 5 start without any training. Sources, authors and licences are in
+`data/CREDITS.md` and `models/CREDITS.md`.
+
+## Training
+
+Only project 4 trains, and only if you want it to. Two ways:
+
+- open `p4-detector/train.ipynb` in Google Colab and train on a free graphics card in a few minutes;
+- or add the training libraries to your own machine, about 300 MB more: `uv sync --extra train`.
 
 ## Licences
 
 Code: AGPL-3.0, see `LICENSE`. The reason is plain: the detector weights and the training library come from
-Ultralytics under that licence. Texts: CC BY 4.0. Models keep the licences of their authors, see
-`models/CREDITS.md`.
+Ultralytics under that licence. Texts: CC BY 4.0. Models and data keep the licences of their authors, see
+`models/CREDITS.md` and `data/CREDITS.md`.
 
 Українською: [README.uk.md](README.uk.md).
