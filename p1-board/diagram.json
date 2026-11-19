@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "The whole picture: the lab",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -80, "left": 220, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 10, "left": 190, "attrs": { "value": "220" } },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 110, "left": 220, "attrs": {} },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "logic1",
+      "top": 230,
+      "left": 200,
+      "attrs": { "channelNames": "UART2_TX,SDA,SCL,LED,D4,D5,D6,D7" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:D2", "r1:1", "green", [] ],
+    [ "r1:2", "led1:A", "green", [] ],
+    [ "led1:C", "esp:GND.1", "black", [] ],
+    [ "imu1:VCC", "esp:3V3", "red", [] ],
+    [ "imu1:GND", "esp:GND.1", "black", [] ],
+    [ "imu1:SDA", "esp:D21", "blue", [] ],
+    [ "imu1:SCL", "esp:D22", "orange", [] ],
+    [ "logic1:D0", "esp:TX2", "purple", [] ],
+    [ "logic1:D1", "esp:D21", "blue", [] ],
+    [ "logic1:D2", "esp:D22", "orange", [] ],
+    [ "logic1:D3", "esp:D2", "green", [] ],
+    [ "logic1:GND", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
