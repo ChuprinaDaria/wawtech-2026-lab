@@ -56,4 +56,4 @@ uv run python demo/demo.py
 `yolo_onnx.py` це весь бортовий конвеєр на сотню рядків. `hands.py` містить правило голосування,
 `gestures.py` обгортає модель рук, `draw.py` малює все.
 
-Перевірено на: Linux x86_64, автоматичними тестами.
+Перевірено на: Linux x86_64, Windows і macOS на Apple Silicon, автоматичними тестами.

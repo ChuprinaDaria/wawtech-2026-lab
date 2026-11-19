@@ -56,4 +56,4 @@ Chapters 7, 9 and 10 of [The whole picture](https://chuprinadaria.github.io/wawt
 `yolo_onnx.py` is the whole on-device pipeline in about a hundred lines. `hands.py` is the voting rule,
 `gestures.py` wraps the hand model, `draw.py` is all the drawing.
 
-Tested on: Linux x86_64, by automated tests.
+Tested on: Linux x86_64, Windows and macOS on Apple Silicon, by automated tests.
