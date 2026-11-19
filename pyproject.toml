@@ -8,10 +8,21 @@ license = "AGPL-3.0-only"
 dependencies = [
     "mediapipe==1.2.3",
     "numpy==2.5.5",
+    "onnx>=1.23,<2",
     "onnxruntime==1.32.0",
     "opencv-contrib-python==5.0.0.93",
     "pillow>=13,<14",
     "pymavlink>=2.4,<3",
+]
+
+[project.optional-dependencies]
+# Only for training in project 4. Linux and Windows get the CPU build of torch: a laptop without
+# a graphics card is the rule here, and the build with CUDA is several gigabytes.
+train = [
+    "ultralytics==8.4.215",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+    "onnxslim>=0.1.71",
 ]
 
 [dependency-groups]
@@ -19,6 +30,8 @@ dev = ["pytest>=9,<10"]
 
 [tool.uv]
 package = false
+# ultralytics asks for opencv-python; opencv-contrib-python already provides the same cv2 module.
+exclude-dependencies = ["opencv-python"]
 environments = [
     "sys_platform == 'linux' and platform_machine == 'x86_64'",
     "sys_platform == 'linux' and platform_machine == 'aarch64'",
@@ -26,6 +39,15 @@ environments = [
     "sys_platform == 'darwin' and platform_machine == 'arm64'",
 ]
 
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["demo"]
+pythonpath = ["demo", "p3-pixels", "p4-detector", "p5-fit"]
