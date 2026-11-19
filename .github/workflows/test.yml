@@ -1,0 +1,30 @@
+name: test
+
+# Linux runs on every push. Windows and macOS run on main and on branches named all-os/...:
+# while the repository is private their minutes are billed at 2 and 10 times the Linux rate.
+on:
+  push:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: System libraries that OpenCV and MediaPipe expect
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libegl1 libgles2 libglib2.0-0 libportaudio2
+      - uses: astral-sh/setup-uv@v10.3.3
+      - run: uv sync --locked
+      - run: uv run pytest -q
+
+  windows-and-macos:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/all-os/')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+      - run: uv sync --locked
+      - run: uv run pytest -q
