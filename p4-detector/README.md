@@ -21,8 +21,8 @@ uv sync --extra train
 uv run python p4-detector/train.py --epochs 3
 ```
 
-Three passes over the data show that the loop turns. The full sixty take about ten minutes on a graphics
-card and hours without one.
+Three passes over the data show that the loop turns: about six minutes on a six-core desktop processor.
+The full sixty take about twelve minutes on a graphics card and about two hours without one.
 
 ## What you should see
 
