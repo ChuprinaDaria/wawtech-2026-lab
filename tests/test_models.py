@@ -4,7 +4,7 @@ from pathlib import Path
 import onnxruntime as ort
 
 MODELS = Path(__file__).resolve().parent.parent / "models"
-FILES = {"yolo26n.onnx": 11, "yolo26n-pose.onnx": 13, "gesture_recognizer.task": 9}  # name: size limit in MB
+FILES = {"yolo26n.onnx": 11, "yolo26n-pose.onnx": 13, "gesture_recognizer.task": 9, "cows-n.onnx": 11}  # name: size limit in MB
 
 
 def test_files_are_present_and_small():
