@@ -40,8 +40,9 @@ The 8-bit model is saved as `runs/fit/cows-n-int8.onnx` and works in the stage d
    shrunk before it goes into the network. Passed when you can say how many pixels a cow has left at each
    size, and at which size recall starts to pay for the speed.
 2. **Another calibration set.** The quantiser looks at a few pictures to learn the range of every layer.
-   Give it noise instead: `--calib noise`. Then give it two photos: `--calib-count 2`. Passed when you can
-   say what the calibration pictures are for and what they must look like.
+   Give it noise instead: `--calib noise`. Then give it black frames: `--calib black`. One of the two works
+   as well as real photos, the other ruins the model. Passed when you can say what the quantiser needs from
+   the calibration pictures, and why cows are not it.
 3. **A real board.** Run the same command on a Raspberry Pi, or on the oldest laptop you can find. Passed
    when you have the table for that machine and can say whether 8 bits paid off there.
 

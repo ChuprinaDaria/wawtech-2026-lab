@@ -23,6 +23,7 @@ def test_calibration_pictures(blobs):
     assert 0 <= blobs[0].min() and blobs[0].max() <= 1
     noise = fit.calibration("noise", 3, 480)
     assert len(noise) == 3 and noise[0].shape == (1, 3, 480, 480)
+    assert fit.calibration("black", 2, 320)[1].max() == 0
 
 
 def test_the_head_is_the_last_block():

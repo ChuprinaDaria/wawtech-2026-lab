@@ -5,6 +5,7 @@ Run it:
   uv run python p5-fit/fit.py --all          quantise every layer, the head too, and watch the boxes disappear
   uv run python p5-fit/fit.py --imgsz 480    a smaller network input
   uv run python p5-fit/fit.py --calib noise  calibrate on noise instead of photos
+  uv run python p5-fit/fit.py --calib black  calibrate on black frames
 
 It prints one table: megabytes, milliseconds, tiles per second, accuracy. The 8-bit model is saved in runs/fit.
 """
@@ -35,6 +36,8 @@ def calibration(kind, count, imgsz, model=MODEL):
     if kind == "noise":
         rng = np.random.default_rng(0)
         return [rng.random((1, 3, imgsz, imgsz), dtype=np.float32) for _ in range(count)]
+    if kind == "black":
+        return [np.zeros((1, 3, imgsz, imgsz), np.float32) for _ in range(count)]
     yolo, out = Yolo(model, imgsz), []
     names = tiles.split()[0]
     for name in names[::max(1, len(names) * len(tiles.grid(1600, 1200)) // count)]:  # spread over the whole flight
@@ -101,7 +104,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", type=Path, default=MODEL)
     p.add_argument("--imgsz", type=int, default=640, help="network input, long side; a tile is shrunk to it")
-    p.add_argument("--calib", choices=["photos", "noise"], default="photos", help="what the quantiser looks at")
+    p.add_argument("--calib", choices=["photos", "noise", "black"], default="photos", help="what the quantiser looks at")
     p.add_argument("--calib-count", type=int, default=32)
     p.add_argument("--all", action="store_true", help="also quantise every layer, the head included")
     p.add_argument("--frames", type=int, default=None, help="held-out frames to measure on; all of them when left out")
