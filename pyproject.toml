@@ -50,4 +50,4 @@ explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["demo", "p3-pixels", "p4-detector", "p5-fit"]
+pythonpath = ["demo", "p2-classic", "p3-pixels", "p4-detector", "p5-fit", "p6-loop"]

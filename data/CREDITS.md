@@ -8,6 +8,8 @@ The slices keep the licences of their sources.
 | `cows/` | 78 photos of a cattle yard from a drone, 2330 boxes around cows | Roboflow Universe, [nsg/dec-15](https://universe.roboflow.com/nsg/dec-15), version 3 | CC BY 4.0 |
 | `thermal-cars/` | 280 thermal frames from a drone: cars, people, bicycles | HIT-UAV, version 1.2.1, [zenodo.org/records/7633134](https://zenodo.org/records/7633134) | CC0 1.0 in the archive, CC BY 4.0 in the [repository of the authors](https://github.com/suojiashun/HIT-UAV-Infrared-Thermal-Dataset) |
 
+`ball.mp4` is not from a dataset: `p2-classic/make_clip.py` draws it, a ball on a noisy background.
+
 ## cows
 
 Provided by a Roboflow user, workspace `nsg`, project `dec-15`. The two files written by the Roboflow export,
