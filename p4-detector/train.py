@@ -22,6 +22,18 @@ ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
 
 
+def forget_local_paths(path, data):
+    """The export writes the full path of the dataset on your disk into the model file. A model gets shared,
+    your folder names should not: replace that line."""
+    import onnx
+
+    model = onnx.load(str(path))
+    for prop in model.metadata_props:
+        if prop.key == "description":
+            prop.value = f"YOLO26n detector trained on the {data} of the lab by p4-detector/train.py"
+    onnx.save(model, str(path))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--epochs", type=int, default=60)
@@ -56,6 +68,7 @@ def main(argv=None):
     exported = YOLO(str(best)).export(format="onnx", imgsz=640, dynamic=True, simplify=True)
     onnx = RUNS / name / f"{a.data}-n.onnx"
     shutil.copyfile(exported, onnx)
+    forget_local_paths(onnx, a.data)
     print(f"\nthe model: {onnx}")
     print(f"the curves and the confusion matrix: {RUNS / name}")
     print(f"read its mistakes on the cows: uv run python p4-detector/worst.py --model {onnx}")

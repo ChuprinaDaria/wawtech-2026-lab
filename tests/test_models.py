@@ -18,6 +18,15 @@ def test_nothing_else_is_shipped():
     assert not extra, extra
 
 
+def test_the_model_trained_here_carries_no_path_from_the_machine_that_trained_it():
+    raw = (MODELS / "cows-n.onnx").read_bytes()
+    assert b"/home/" not in raw and b"/Users/" not in raw
+    session = ort.InferenceSession(str(MODELS / "cows-n.onnx"), providers=["CPUExecutionProvider"])
+    meta = session.get_modelmeta().custom_metadata_map
+    assert meta["names"] == "{0: 'cow'}"
+    assert meta["description"] == "YOLO26n detector trained on the cows of the lab by p4-detector/train.py"
+
+
 def test_yolo_files_open():
     for name in ("yolo26n.onnx", "yolo26n-pose.onnx"):
         session = ort.InferenceSession(str(MODELS / name), providers=["CPUExecutionProvider"])
