@@ -17,17 +17,17 @@ It takes about a minute and needs no training libraries.
 network input 640 px, calibrated on 32 photos
 
                        megabytes  ms per tile  tiles per second  precision  recall    F1    AP
-float, 32 bit               10.3           47              21.3       0.88    0.96  0.92  0.95
-8 bit, head in float         3.9           77              13.1       0.89    0.94  0.92  0.95
-8 bit, every layer           3.6           45              22.2       0.00    0.00  0.00  0.00
+float, 32 bit               10.3           42              23.7       0.88    0.96  0.92  0.95
+8 bit, head in float         3.9           42              23.7       0.89    0.94  0.92  0.95
+8 bit, every layer           3.6           40              24.7       0.00    0.00  0.00  0.00
 ```
 
 Your milliseconds will differ, the rest should not. Three things to read in the table:
 
 - **Megabytes.** The 8-bit model is 2.6 times smaller, and it finds the same cows.
 - **Milliseconds.** Smaller is not automatically faster. On the desktop processor that produced this table
-  the 8-bit model is slower: 8-bit arithmetic pays off only where the processor has instructions for it.
-  Measure on the board you are going to fly.
+  both models run at the same speed: 8-bit arithmetic pays off only where the processor has instructions
+  for it. Measure on the board you are going to fly.
 - **The last row.** Quantise every layer and the model finds nothing at all. The last block of the network,
   the head, puts box coordinates up to 640 next to scores between 0 and 1. Eight bits give 256 steps for
   the whole range, so every score lands on the same step. Leave the head in floats and the boxes come back.
