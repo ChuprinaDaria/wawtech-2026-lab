@@ -4,6 +4,7 @@ Run it:
   uv run python p4-detector/worst.py
   uv run python p4-detector/worst.py --model runs/cows/cows-n.onnx --conf 0.4
   uv run python p4-detector/worst.py --model runs/whole/cows-n.onnx --no-tiles
+  uv run python p4-detector/worst.py --model runs/random/cows-n.onnx --split random
 
 It checks the model on the held-out frames, prints what it found, missed and invented, and saves the page
 as runs/worst.png. On the page: mint is a cow that was found, pink a cow that was missed, yellow a box with
@@ -105,10 +106,12 @@ def main(argv=None):
     p.add_argument("--model", type=Path, default=ROOT / "models" / "cows-n.onnx")
     p.add_argument("--conf", type=float, default=0.25, help="confidence threshold")
     p.add_argument("--no-tiles", action="store_true", help="run once on the whole frame squeezed to 640 px")
+    p.add_argument("--split", choices=["order", "random"], default="order",
+                   help="which sixteen photos count as held out: the last of the flight, or the random ones")
     p.add_argument("--out", type=Path, default=ROOT / "runs" / "worst.png")
     a = p.parse_args(argv)
 
-    result = evaluate(Yolo(a.model), conf=a.conf, tiled=not a.no_tiles)
+    result = evaluate(Yolo(a.model), tiles.split(a.split)[1], a.conf, tiled=not a.no_tiles)
     how = "the whole frame squeezed to 640 px" if a.no_tiles else "tile by tile"
     print(f"{len(result['frames'])} held-out frames, {how}, confidence threshold {a.conf}")
     print(f"found {result['tp']}, missed {result['fn']}, false alarms {result['fp']}")

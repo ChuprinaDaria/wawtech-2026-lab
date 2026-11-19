@@ -59,9 +59,11 @@ cows lost their pixels.
    explain the gap between the two models with the two numbers that `tiles.py` printed.
 2. **Deal the photos out at random.** The lab holds out the last sixteen photos of the flight.
    `uv run python p4-detector/train.py --split random --name random` holds out sixteen at random instead.
-   Compare the last table of both training runs, then open `DJI_0138.jpg` and `DJI_0139.jpg` from
-   `data/cows/images` side by side. Passed when you can say which of the two results you would show to a
-   customer, and why.
+   Ask the new model twice. First `uv run python p4-detector/worst.py --model runs/random/cows-n.onnx`: it
+   misses almost nothing. Then add `--split random`: precision drops, and `runs/worst.png` is full of yellow
+   boxes from one photo, `DJI_0305`. Look at what is under them. Passed when you can say why the first
+   result is too good to be true, who is wrong in the second one, the model or the labels, and which
+   result you would show to a customer.
 3. **Go on with thermal cars.** Take the cow model and keep training it on other data:
    `uv run python p4-detector/train.py --data thermal --weights runs/cows/weights/best.pt --name thermal`.
    Then ask it about cows again: `uv run python p4-detector/worst.py --model runs/thermal/thermal-n.onnx`.

@@ -19,6 +19,9 @@ the files were renamed from `DJI_0001_JPG.rf.<hash>.jpg` to `DJI_0001.jpg`. The 
 - `images/`, `labels/`: one label file per photo, YOLO format: `class cx cy w h`, all between 0 and 1.
 - `train.txt`, `val.txt`: the fixed split, 62 and 16 photos. The held-out photos are the last ones of the flight.
 
+One photo, `DJI_0305`, is labelled only in part: eleven cows have boxes and about forty do not. It is kept
+as the source has it, and project 4 uses it as a lesson.
+
 All photos show the same yard on the same day. A model trained here knows this yard, not cows in general:
 project 4 makes a task out of that.
 
